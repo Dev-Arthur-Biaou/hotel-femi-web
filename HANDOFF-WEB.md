@@ -79,7 +79,7 @@ Conception proposée (configurable) :
 - [~] 🤖 Page publique : une page (hôtel, chambres, tarifs, réservation en 3 étapes, contact + carte ; pages légales à créer)
 - [x] 🤖 Base cloud + enregistrement des demandes (statut : nouvelle / confirmée / refusée / annulée) — code écrit, à tester
 - [~] 🤖 Alerte à l'hôtel (e-mail SMTP + lien WhatsApp) — code écrit ; l'e-mail demande un mot de passe d'application Gmail fourni par le propriétaire
-- [ ] 🤖 Administration en ligne : liste des demandes, confirmer/refuser en un clic ; chambres (photo, type, prix, disponibilité) en quelques clics
+- [~] 🤖 Administration en ligne : connexion, liste des demandes, confirmer/refuser et statut des chambres en un clic faits ; édition complète (photo, type, prix), annonces et réglages à faire
 - [ ] 👤 Fournir : photos des chambres, textes, numéro WhatsApp, e-mail de l'hôtel, nom de domaine éventuel
 - [ ] 👤 Créer/relier les comptes d'hébergement (Vercel, base cloud)
 
@@ -116,6 +116,8 @@ Conception proposée (configurable) :
 11. Accent : garder « Hotel Fêmi » (comme le logo) ou « Hotel Femi » ? (non tranché ; le logiciel garde l'accent)
 
 ## 7. Journal (le plus récent en haut — ne jamais effacer)
+
+- **2026-12-12 — Codex (suite)** : ajout de `/admin`, interface de réception mobile : connexion avec session existante, compteur des nouvelles demandes, liste clients/créneaux/chambres avec **confirmer/refuser**, et cartes des chambres avec bascule **Libérer / Occuper / Hors service**. Elle appelle exclusivement les routes d'administration déjà protégées par session. Les écrans de création/modification complète des chambres, photos, tarifs, types, annonces et réglages restent le prochain sous-jalon P1. Vérifié : `npm run typecheck`, `npm run lint` et `npm run build -- --webpack` réussissent.
 
 - **2026-12-12 — Codex** : première interface publique réalisée dans `src/app/page.tsx` : page unique responsive (accueil, chambres, formules, réservation en trois étapes, contact/carte), décor animé léger et respect de `prefers-reduced-motion`. Les visuels temporaires reprennent volontairement le logo existant, sans inventer de photos de chambres : les vraies photos devront être chargées depuis l'administration quand le propriétaire les fournira. Le formulaire est relié aux routes existantes : recherche de disponibilité réelle, choix de chambres, création sécurisée de demande avec consentement et lien WhatsApp après l'envoi. Aucun secret ajouté.
   Vérifications locales : `npm run typecheck` et `npm run lint` réussissent ; `npm run build -- --webpack` réussit. Le build Turbopack standard reste empêché dans cet environnement Windows par un cache de jonction verrouillé, sans erreur applicative ; `next.config.ts` utilise désormais un dossier de sortie isolé `.next-hotel-femi`. Reste P1 : interface d'administration, pages légales, tests navigateur et test API sur une base Postgres vide avant déploiement.

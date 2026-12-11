@@ -36,7 +36,9 @@
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts",
     ".next-hotel-femi/types/**/*.ts",
-    ".next-hotel-femi/dev/types/**/*.ts"
+    ".next-hotel-femi/dev/types/**/*.ts",
+    ".next-hotel-femi-check/types/**/*.ts",
+    ".next-hotel-femi-check/dev/types/**/*.ts"
   ],
   "exclude": [
     "node_modules"

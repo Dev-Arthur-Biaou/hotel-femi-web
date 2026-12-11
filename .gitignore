@@ -1,6 +1,7 @@
 node_modules/
 .next/
 .next-hotel-femi/
+.next-hotel-femi-check/
 out/
 .env
 .env.*
