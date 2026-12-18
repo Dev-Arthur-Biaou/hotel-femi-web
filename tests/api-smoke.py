@@ -3,7 +3,7 @@ from datetime import date, timedelta
 from PIL import Image
 import os
 B=os.environ.get("BASE_URL","http://127.0.0.1:3200"); ok=fail=0
-ADMIN=os.environ.get("ADMIN_EMAIL",ADMIN); PW=os.environ.get("ADMIN_PASSWORD",PW)
+ADMIN=os.environ.get("ADMIN_EMAIL","admin@hotelfemi.test"); PW=os.environ.get("ADMIN_PASSWORD","Admin2026secret")
 def check(n,c,extra=""):
     global ok,fail
     if c: ok+=1; print("  OK  ",n)
