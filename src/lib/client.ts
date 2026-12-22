@@ -22,11 +22,7 @@ export async function api<T>(path: string, init?: RequestInit): Promise<T> {
       },
     });
   } catch {
-    throw new ApiClientError(
-      "Serveur injoignable. Vérifiez que le logiciel est bien démarré sur cet ordinateur.",
-      0,
-      {},
-    );
+    throw new ApiClientError("Connexion impossible. Vérifiez votre connexion Internet puis réessayez.", 0, {});
   }
   const text = await res.text();
   let payload: Record<string, unknown> = {};
@@ -36,8 +32,8 @@ export async function api<T>(path: string, init?: RequestInit): Promise<T> {
     payload = {};
   }
   if (!res.ok) {
-    if (res.status === 401 && typeof window !== "undefined" && !path.includes("/auth/")) {
-      window.location.href = "/connexion?expire=1";
+    if (res.status === 401 && typeof window !== "undefined" && path.startsWith("/api/admin") && !path.includes("/api/admin/login")) {
+      window.location.href = "/admin/connexion?expire=1";
     }
     throw new ApiClientError(
       (payload.error as string) || `Erreur ${res.status} : opération impossible.`,
