@@ -60,8 +60,12 @@ Variables : `DATABASE_URL`, `ADMIN_EMAIL`, `ADMIN_PASSWORD` (créent le premier 
 6. **Simplicité d'abord** : peu de champs, gros boutons, messages clairs en français, pas de jargon. Pensez téléphone (écran étroit) et connexion lente.
 7. En cas de doute sur un choix métier, **notez la question dans `HANDOFF-WEB.md`** plutôt que d'inventer.
 
-## 6. État au moment de la création du dépôt (2026-12-11)
+## 6. État (2026-12-14)
 
-- ✅ Serveur complet et testé (61 vérifications d'API) : chambres, types, photos, disponibilités par créneau avec marge de ménage, demandes (anti-spam, verrou anti-double réservation, e-mail d'alerte, lien WhatsApp), annonces, réglages, administration (sessions, mot de passe).
-- ⏳ **À faire ensuite (P1)** : (1) **page publique** une seule page à la façon de https://hotel-cloubou.vercel.app (hôtel, chambres, tarifs, réservation en 3 étapes : créneau → chambre → coordonnées, contact + carte, pages légales) ; (2) **interface d'administration** (connexion, demandes avec confirmer/refuser en un clic, chambres avec photo/type/prix et état Disponible↔Occupée en un clic, annonces, réglages) — s'inspirer de la page « Chambres » du logiciel local ; (3) tests dans un vrai navigateur ; (4) déploiement.
-- ⏳ **Ensuite** : étape 3 synchronisation avec le logiciel local (contrat de données dans `HANDOFF-WEB.md`), étape 4 calendrier + annonces, étape 5 paiement en ligne + statistiques.
+- ✅ **Serveur** complet et testé (61 vérifications d'API).
+- ✅ **Page publique** (Codex) : une page, réservation en 3 étapes qui fonctionne de bout en bout. **À améliorer** : prix visibles dans « Chambres » et « Formules » (tarifs par type et par formule), vraies photos de chambres (déjà servies par `/api/rooms/[id]/photo` ; `GET /api/public/site` renvoie `rooms` avec `hasPhoto`, `rates`), retirer le texte destiné à l'administrateur, **pages légales** (confidentialité, conditions, mentions légales : liens du pied de page et du consentement), masquer/adapter le formulaire quand `settings.bookingOpen` est faux, carte intégrée.
+- ✅ **Administration en ligne** (Claude, branche `claude/admin`) : connexion, Demandes (filtres, détail, appeler/WhatsApp/e-mail, confirmer/refuser/annuler avec message, reconfirmer), Chambres (ajout en série, photo, type, prix par formule, Disponible↔Occupée en un clic, Hors service, proposée en ligne ou non), Annonces, Réglages (contacts, formules, fermeture, horaires, marge de ménage, e-mail de test, mot de passe), déconnexion. Testée : 60 vérifications dans un vrai navigateur.
+- ⏳ **Déploiement** (Vercel + Supabase), variables d'environnement, alertes e-mail (SMTP).
+- ⏳ **Étape 3** synchronisation avec le logiciel local · **Étape 4** calendrier de disponibilités + annonces · **Étape 5** paiement en ligne + statistiques.
+
+**Répartition** : éviter de modifier les mêmes fichiers en parallèle. Administration = `src/app/admin/**`, `src/components/admin/**`, `src/lib/admin-format.ts`. Page publique = `src/app/page.tsx` et ses composants. Logique serveur partagée (`src/lib/*`, `src/app/api/**`) : modification possible par chacun, mais **toujours avec un test** et une entrée dans le journal.
